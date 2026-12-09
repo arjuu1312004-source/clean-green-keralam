@@ -7,17 +7,18 @@
   <meta name="description" content="Clean Green Keralam is a three-year people’s campaign by 24 Connect and Million Malayali Club for cleaner public spaces, healthier waterways and a greener Kerala.">
   <title>Clean Green Keralam | Kerala is ours to care for</title>
   <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="preload" href="assets/hero-poster.webp" as="image">
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
   <script src="leaf.js" defer></script>
+  <script src="hero.js" type="module"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
       <a href="#top" class="brand" aria-label="Clean Green Keralam home">
-        <img src="assets/mark.png" alt="" width="37" height="37">
-        <span>Clean Green<br><strong>Keralam</strong></span>
+        <img src="assets/campaign-logo.webp" alt="" width="780" height="233">
       </a>
       <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false">Menu</button>
       <nav id="main-nav" aria-label="Main navigation">
@@ -28,23 +29,32 @@
   </header>
   <main id="main">
     <section class="hero frame" aria-labelledby="hero-title">
-      <div class="hero-media" aria-hidden="true"><img src="assets/backwaters.webp" alt="" fetchpriority="high"></div>
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-poster.webp" alt="" width="1600" height="900" fetchpriority="high">
+        <video muted loop playsinline preload="none" data-src="assets/hero-showreel.mp4"></video>
+      </div>
+      <button class="hero-motion-toggle" type="button" hidden>
+        <span class="motion-icon" aria-hidden="true"></span><span class="motion-label">Pause motion</span>
+      </button>
       <div class="hero-content">
         <p class="eyebrow hero-eyebrow"><span></span> A people’s campaign · Kerala</p>
-        <h1 id="hero-title">Clean Green<br><em>Keralam.</em></h1>
-        <p class="hero-intro">Cleaner neighbourhoods. Healthier waterways. A greener Kerala, built together.</p>
+        <h1 id="hero-title" class="hero-logo">
+          <span class="hero-logo-shell"><img src="assets/campaign-logo.webp" alt="Clean Green Keralam" width="780" height="233"></span>
+        </h1>
+        <p class="hero-message">A greener Kerala<br><em>starts with us.</em></p>
+        <p class="hero-intro">Cleaner neighbourhoods and healthier waterways, built together.</p>
         <div class="hero-actions">
           <a href="#participate" class="button button-lime">Be part of the change <span aria-hidden="true">+</span></a>
           <a href="#films" class="button button-glass"><i class="play" aria-hidden="true"></i> Watch the films</a>
         </div>
       </div>
+      <div class="hero-models" aria-hidden="true" hidden><canvas id="hero-models"></canvas></div>
       <aside class="hero-event" aria-label="Statewide inauguration">
         <p class="eyebrow">Statewide inauguration</p>
         <p class="hero-date">13 <em>Dec</em></p>
         <p>North Paravur, Ernakulam</p>
         <a href="#launch">View event details <span aria-hidden="true">+</span></a>
       </aside>
-      <p class="hero-credit">An initiative by <strong>24 Connect</strong> &amp; <strong>Million Malayali Club</strong></p>
     </section>
     <div class="impact frame" aria-label="Campaign at a glance">
       <div><strong>3 <em>years</em></strong><span>Campaign duration</span></div>
@@ -131,7 +141,7 @@
     </section>
   </main>
   <footer class="footer frame">
-    <a href="#top" class="footer-brand"><img loading="lazy" src="assets/campaign-logo.webp" width="360" height="109" alt="Clean Green Keralam. An initiative by 24 Connect and MMC."></a>
+    <a href="#top" class="footer-brand"><img loading="lazy" src="assets/campaign-logo.webp" width="780" height="233" alt="Clean Green Keralam. An initiative by 24 Connect and MMC."></a>
     <div><a href="https://www.twentyfournews.com/" target="_blank" rel="noopener">24 News</a><a href="#top">Back to top</a></div>
   </footer>
   <dialog id="film-dialog" aria-labelledby="film-title">

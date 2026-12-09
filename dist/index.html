@@ -10,7 +10,6 @@
   <link rel="preload" href="assets/hero-poster.webp" as="image">
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
-  <script src="leaf.js" defer></script>
   <script src="hero.js" type="module"></script>
 </head>
 <body id="top">
@@ -33,9 +32,6 @@
         <img src="assets/hero-poster.webp" alt="" width="1600" height="900" fetchpriority="high">
         <video muted loop playsinline preload="none" data-src="assets/hero-showreel.mp4"></video>
       </div>
-      <button class="hero-motion-toggle" type="button" hidden>
-        <span class="motion-icon" aria-hidden="true"></span><span class="motion-label">Pause motion</span>
-      </button>
       <div class="hero-content">
         <p class="eyebrow hero-eyebrow"><span></span> A people’s campaign · Kerala</p>
         <h1 id="hero-title" class="hero-logo">
@@ -48,7 +44,6 @@
           <a href="#films" class="button button-glass"><i class="play" aria-hidden="true"></i> Watch the films</a>
         </div>
       </div>
-      <div class="hero-models" aria-hidden="true" hidden><canvas id="hero-models"></canvas></div>
       <aside class="hero-event" aria-label="Statewide inauguration">
         <p class="eyebrow">Statewide inauguration</p>
         <p class="hero-date">13 <em>Dec</em></p>
@@ -70,9 +65,8 @@
       <div class="mission-grid reveal">
         <article class="pillar pillar-waste"><span class="pillar-icon" aria-hidden="true">♻</span><div><h3>Rethink waste</h3><p>Sort waste at source, compost kitchen scraps and reduce single-use plastics.</p></div></article>
         <article class="pillar pillar-water"><span class="pillar-icon water-icon" aria-hidden="true">≋</span><div><h3>Restore our waters</h3><p>Support local efforts to protect rivers, canals, lakes and backwaters.</p></div></article>
-        <article class="pillar pillar-green" id="leaf-card">
-          <div class="leaf-stage" aria-hidden="true"><div class="leaf-fallback"></div><canvas id="leaf-model"></canvas></div>
-          <button class="model-control" type="button" id="rotate-leaf" hidden>Rotate leaf <span aria-hidden="true">⟳</span></button>
+        <article class="pillar pillar-green">
+          <span class="pillar-icon green-icon" aria-hidden="true"></span>
           <div><h3>Grow greener places</h3><p>Plant and care for trees around schools, roads and public spaces.</p></div>
         </article>
         <article class="pillar pillar-community"><span class="pillar-icon" aria-hidden="true">✳</span><div><h3>Care for shared spaces</h3><p>Bring neighbourhood groups and student clubs into regular cleanup drives.</p></div></article>

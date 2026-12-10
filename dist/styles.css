@@ -109,13 +109,11 @@ h2 em{color:var(--green)}
 .hero-intro{font-size:clamp(1.02rem,1.4vw,1.24rem);max-width:29rem;margin-top:1.2rem;color:#f0f6e8}
 .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;margin-top:1.35rem}
 .play{display:inline-block;width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
-.hero-event{position:absolute;right:clamp(1.5rem,3.5vw,3.8rem);bottom:clamp(1.5rem,3.4vw,3.7rem);width:clamp(214px,20vw,270px);padding:1.2rem 1.35rem 1.05rem;border:1px solid #effde684;background:#193e2bd9;backdrop-filter:blur(16px);border-radius:16px;animation:enter .8s .24s both}
+.hero-event{position:absolute;z-index:2;right:clamp(1.5rem,3.5vw,3.8rem);bottom:clamp(1.5rem,3.4vw,3.7rem);width:clamp(214px,20vw,270px);padding:1.2rem 1.35rem;border:1px solid #effde684;background:#193e2bd9;backdrop-filter:blur(16px);border-radius:16px;animation:enter .8s .24s both}
 .hero-event .eyebrow{color:#e4f4c9;letter-spacing:.1em}
 .hero-date{font:3.35rem/.98 var(--serif);letter-spacing:-.025em;margin:.46rem 0 .26rem}
 .hero-date em{color:var(--lime)}
 .hero-event > p:nth-child(3){font-size:.94rem}
-.hero-event a{display:flex;justify-content:space-between;margin-top:.75rem;padding-top:.65rem;border-top:1px solid #e1eecc55;font-size:.9rem;font-weight:700}
-.hero-event a:hover{color:var(--lime)}
 .impact{display:grid;grid-template-columns:repeat(3,1fr);margin-top:1rem;border:1px solid var(--line);border-radius:16px;background:#f0f2e7}
 .impact div{display:flex;flex-direction:column;padding:1.25rem clamp(1rem,3.4vw,3.3rem)}
 .impact div + div{border-left:1px solid var(--line)}

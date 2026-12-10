@@ -221,8 +221,10 @@ h2 em{color:var(--green)}
 .get-links a{display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding:.85rem .1rem;border-bottom:1px solid #cde7cd5e;font-weight:650}
 .get-links a:first-child{border-top:1px solid #cde7cd5e}
 .get-links a:hover{color:var(--lime)}
-.footer{border-top:1px solid var(--line);padding:1.6rem clamp(0rem,3.5vw,3.5rem) 2rem;display:flex;justify-content:space-between;gap:1.2rem;align-items:center}
+.footer{border-top:1px solid var(--line);padding:1.6rem clamp(0rem,3.5vw,3.5rem) 2rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 1.4rem;align-items:center}
 .footer-brand img{width:clamp(145px,22vw,265px)}
+.footer-credits{margin:0;font-size:.88rem;line-height:1.45;color:var(--muted);text-align:center}
+.footer-credits strong{color:var(--ink);font-weight:700}
 .footer div{display:flex;flex-wrap:wrap;gap:1.25rem;font-size:.93rem;font-weight:650}
 .footer div a{padding-block:10px}
 dialog{width:min(90vw,960px);max-width:none;max-height:92vh;border:1px solid #829e8a;border-radius:15px;padding:0;background:#12291f;color:#fff;box-shadow:0 20px 80px #0008}

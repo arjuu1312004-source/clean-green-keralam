@@ -215,26 +215,26 @@
           responsibility. Over three years, the campaign aims to make caring for shared spaces an everyday habit.</p>
       </div>
       <div class="mission-grid reveal">
-        <article class="pillar pillar-waste"><span class="pillar-icon" aria-hidden="true">♻</span>
+        <article class="pillar pillar-waste" tabindex="0"><span class="pillar-icon" aria-hidden="true">♻</span>
           <div>
             <h3>Rethink waste</h3>
             <p>Sort waste at source, compost kitchen scraps and reduce single-use plastics.</p>
           </div>
         </article>
-        <article class="pillar pillar-water"><span class="pillar-icon water-icon" aria-hidden="true">≋</span>
+        <article class="pillar pillar-water" tabindex="0"><span class="pillar-icon water-icon" aria-hidden="true">≋</span>
           <div>
             <h3>Restore our waters</h3>
             <p>Support local efforts to protect rivers, canals, lakes and backwaters.</p>
           </div>
         </article>
-        <article class="pillar pillar-green">
+        <article class="pillar pillar-green" tabindex="0">
           <span class="pillar-icon green-icon" aria-hidden="true"></span>
           <div>
             <h3>Grow greener places</h3>
             <p>Plant and care for trees around schools, roads and public spaces.</p>
           </div>
         </article>
-        <article class="pillar pillar-community"><span class="pillar-icon" aria-hidden="true">✳</span>
+        <article class="pillar pillar-community" tabindex="0"><span class="pillar-icon" aria-hidden="true">✳</span>
           <div>
             <h3>Care for shared spaces</h3>
             <p>Bring neighbourhood groups and student clubs into regular cleanup drives.</p>
@@ -246,8 +246,12 @@
           <div>
             <p class="eyebrow section-label">Campaign brochure</p>
             <h3>Two sides of the <em>invitation.</em></h3>
+            <p class="brochure-hint" id="brochure-hint">Scrolls to flip automatically · Tap card or tabs to switch</p>
           </div>
-          <p class="brochure-hint" id="brochure-hint">Click the brochure to view the back invitation</p>
+          <div class="brochure-tabs" role="group" aria-label="Brochure side">
+            <button type="button" class="brochure-tab is-active" data-brochure-side="front" aria-pressed="true">Front · Cover</button>
+            <button type="button" class="brochure-tab" data-brochure-side="back" aria-pressed="false">Back · Invitation</button>
+          </div>
         </div>
         <div class="brochure-stage">
           <button type="button" class="brochure-card" id="brochure-card" aria-pressed="false" aria-describedby="brochure-hint" aria-label="Clean Green Keralam campaign brochure. Currently showing front cover. Click to flip to the back invitation.">

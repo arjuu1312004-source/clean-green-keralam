@@ -389,11 +389,25 @@ function initPreloader(onReveal) {
 const restartHeroIntro = initScrollComic();
 initPreloader(restartHeroIntro);
 
+const pillarCards = Array.from(document.querySelectorAll('.pillar'));
+pillarCards.forEach((card) => {
+  card.addEventListener('click', () => {
+    const wasActive = card.classList.contains('is-active');
+    pillarCards.forEach((c) => c.classList.remove('is-active'));
+    if (!wasActive) card.classList.add('is-active');
+  });
+});
+
 const brochureCard = document.getElementById('brochure-card');
 const brochureHint = document.getElementById('brochure-hint');
+const brochureTabs = Array.from(document.querySelectorAll('[data-brochure-side]'));
 if (brochureCard) {
-  brochureCard.addEventListener('click', () => {
-    const flipped = brochureCard.classList.toggle('is-flipped');
+  let brochureManual = false;
+  let brochureFlipped = false;
+
+  const setBrochureFlipped = (flipped) => {
+    brochureFlipped = flipped;
+    brochureCard.classList.toggle('is-flipped', flipped);
     brochureCard.setAttribute('aria-pressed', String(flipped));
     brochureCard.setAttribute(
       'aria-label',
@@ -401,10 +415,47 @@ if (brochureCard) {
         ? 'Clean Green Keralam campaign brochure. Currently showing back invitation. Click to flip to the front cover.'
         : 'Clean Green Keralam campaign brochure. Currently showing front cover. Click to flip to the back invitation.'
     );
+    brochureTabs.forEach((tab) => {
+      const active = (tab.dataset.brochureSide === 'back') === flipped;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-pressed', String(active));
+    });
     if (brochureHint) {
       brochureHint.textContent = flipped
-        ? 'Showing back invitation · Click the brochure to return to the front'
-        : 'Click the brochure to view the back invitation';
+        ? 'Showing back invitation · Tap card or tabs to return to the front'
+        : 'Scrolls to flip automatically · Tap card or tabs to switch';
     }
+  };
+
+  brochureCard.addEventListener('click', () => {
+    brochureManual = true;
+    setBrochureFlipped(!brochureFlipped);
   });
+
+  brochureTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      brochureManual = true;
+      setBrochureFlipped(tab.dataset.brochureSide === 'back');
+    });
+  });
+
+  if (!motionPreference.matches) {
+    let brochureTicking = false;
+    const syncBrochureOnScroll = () => {
+      brochureTicking = false;
+      if (brochureManual) return;
+      const rect = brochureCard.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      if (!brochureFlipped && rect.top < vh * 0.42 && rect.bottom > vh * 0.15) {
+        setBrochureFlipped(true);
+      } else if (brochureFlipped && rect.top > vh * 0.58) {
+        setBrochureFlipped(false);
+      }
+    };
+    window.addEventListener('scroll', () => {
+      if (brochureTicking || brochureManual) return;
+      brochureTicking = true;
+      requestAnimationFrame(syncBrochureOnScroll);
+    }, { passive: true });
+  }
 }

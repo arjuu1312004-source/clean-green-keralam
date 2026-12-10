@@ -22,6 +22,7 @@
   <meta name="twitter:image" content="assets/hero-showreel-poster.webp">
   <title>Clean Green Keralam | Kerala is ours to care for</title>
   <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="preload" href="assets/campaign-logo.webp" as="image" fetchpriority="high">
   <link rel="preload" href="assets/hero-showreel-poster.webp" as="image" fetchpriority="high">
   <link rel="preload" href="assets/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
@@ -58,6 +59,19 @@
 </head>
 
 <body id="top">
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-logo-wrap">
+        <span class="preloader-ring" aria-hidden="true"></span>
+        <div class="preloader-badge">
+          <img src="assets/campaign-logo.webp" alt="" width="780" height="233" fetchpriority="high" decoding="sync">
+          <span class="preloader-sheen" aria-hidden="true"></span>
+        </div>
+      </div>
+      <p class="preloader-tag"><span></span> A people’s campaign · Kerala</p>
+      <span class="preloader-bar" aria-hidden="true"><i></i></span>
+    </div>
+  </div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">

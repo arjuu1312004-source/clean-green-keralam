@@ -131,7 +131,7 @@ function initScrollComic() {
   let targetY = window.scrollY;
   let smoothY = targetY;
   let lastNow = performance.now();
-  const startNow = lastNow;
+  let startNow = lastNow;
   let rafId = 0;
 
   const trackedEls = [
@@ -343,6 +343,47 @@ function initScrollComic() {
 
   measure();
   rafId = requestAnimationFrame(render);
+  return () => {
+    startNow = performance.now();
+    lastNow = startNow;
+    wake();
+  };
 }
 
-initScrollComic();
+function initPreloader(onReveal) {
+  const preloader = document.getElementById('preloader');
+  if (!preloader) return;
+  if (motionPreference.matches || window.scrollY > 40 || window.location.hash) {
+    preloader.hidden = true;
+    return;
+  }
+
+  preloader.classList.add('is-managed');
+  const born = performance.now();
+  let dismissed = false;
+
+  const dismiss = () => {
+    if (dismissed) return;
+    dismissed = true;
+    preloader.classList.add('is-leaving');
+    onReveal?.();
+    const finish = () => { preloader.hidden = true; };
+    preloader.addEventListener('transitionend', (e) => {
+      if (e.target === preloader) finish();
+    }, { once: true });
+    setTimeout(finish, 700);
+  };
+
+  const scheduleDismiss = () => {
+    const wait = Math.max(0, 760 - (performance.now() - born));
+    setTimeout(dismiss, wait);
+  };
+
+  if (document.readyState === 'complete') scheduleDismiss();
+  else window.addEventListener('load', scheduleDismiss, { once: true });
+
+  setTimeout(dismiss, 1650);
+}
+
+const restartHeroIntro = initScrollComic();
+initPreloader(restartHeroIntro);

@@ -508,3 +508,28 @@ dialog video{width:100%;max-height:72vh;display:block;background:#000}
   0%,82%{opacity:1;visibility:visible}
   100%{opacity:0;visibility:hidden;pointer-events:none}
 }
+
+.whatsapp-float{
+  position:fixed;
+  right:max(18px,env(safe-area-inset-right));
+  bottom:max(18px,env(safe-area-inset-bottom));
+  z-index:40;
+  display:grid;
+  place-items:center;
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  background:#1d9f4d;
+  color:#fff;
+  box-shadow:0 10px 26px #07281442,0 0 0 1px #ffffff30 inset;
+  transition:transform .22s ease,background-color .22s ease,box-shadow .22s ease;
+}
+.whatsapp-float:hover,.whatsapp-float:focus-visible{
+  transform:translateY(-2px) scale(1.04);
+  background:#17873f;
+  box-shadow:0 14px 32px #07281455,0 0 0 1px #ffffff45 inset;
+}
+@media(max-width:670px){
+  .whatsapp-float{width:52px;height:52px}
+  .whatsapp-float svg{width:25px;height:25px}
+}

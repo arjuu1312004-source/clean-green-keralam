@@ -266,7 +266,8 @@ function initScrollComic() {
       const pm = metrics.get(peopleCard);
       if (portraitMain && pm) {
         const travel = clamp((vh - (pm.top - smoothY)) / (vh + pm.height));
-        portraitMain.style.transform = `translate3d(0,${((0.5 - travel) * 28).toFixed(1)}px,0) scale(${lerp(1.04, 1, pk).toFixed(4)})`;
+        const zoom = lerp(1.06, 1.0, pk) + (0.5 - travel) * 0.03;
+        portraitMain.style.transform = `scale(${zoom.toFixed(4)})`;
       }
     }
 

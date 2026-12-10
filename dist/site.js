@@ -28,6 +28,14 @@ document.addEventListener('keydown', (event) => {
     menu.focus();
   }
 });
+document.addEventListener('click', (event) => {
+  if (menu.getAttribute('aria-expanded') === 'true' && !nav.contains(event.target) && !menu.contains(event.target)) {
+    setMenu(false);
+  }
+});
+matchMedia('(min-width: 671px)').addEventListener('change', (event) => {
+  if (event.matches) setMenu(false);
+});
 
 const dialog = document.getElementById('film-dialog');
 const player = dialog.querySelector('video');
@@ -61,3 +69,280 @@ if (typeof dialog.showModal === 'function') {
     activeFilm?.focus();
   });
 }
+
+/* Inkwell-inspired damped scroll choreography from hero to footer */
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const span = (p, a, b) => clamp((p - a) / (b - a));
+const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const lerp = (a, b, t) => a + (b - a) * t;
+const damp = (dt, tau) => 1 - Math.exp(-dt / tau);
+
+function initScrollComic() {
+  if (motionPreference.matches) return;
+
+  const main = document.getElementById('main');
+  const hero = document.querySelector('.hero');
+  const heroEvent = document.querySelector('.hero-event');
+  const heroHint = document.querySelector('.hero-scroll-hint');
+  const footer = document.querySelector('.footer');
+  if (!main || !hero) return;
+
+  document.querySelectorAll('.reveal').forEach((el) => el.setAttribute('data-comic-managed', ''));
+
+  const typeItems = Array.from(document.querySelectorAll('[data-typewriter]')).map((el) => {
+    const text = el.textContent.trim();
+    el.textContent = '';
+    el.classList.add('isc-type');
+    const sr = document.createElement('span');
+    sr.className = 'sr-only';
+    sr.textContent = text;
+    const ghost = document.createElement('span');
+    ghost.className = 'isc-type-ghost';
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.textContent = text;
+    const liveWrap = document.createElement('span');
+    liveWrap.setAttribute('aria-hidden', 'true');
+    const typed = document.createElement('span');
+    const caret = document.createElement('i');
+    caret.className = 'isc-caret';
+    liveWrap.append(typed, caret);
+    el.append(sr, ghost, liveWrap);
+    return { el, text, typed, caret, lastN: -1, isHero: el.classList.contains('hero-intro') };
+  });
+
+  const impact = document.querySelector('[data-comic-panel="impact"]');
+  const missionIntro = document.querySelector('[data-comic-surface="mission"]');
+  const pillars = Array.from(document.querySelectorAll('.pillar'));
+  const launchCard = document.querySelector('[data-comic-surface="launch"]');
+  const poster = document.querySelector('.poster');
+  const guestCards = Array.from(document.querySelectorAll('.guest-card'));
+  const filmsHeading = document.querySelector('[data-comic-surface="films"]');
+  const films = Array.from(document.querySelectorAll('.film'));
+  const coverage = document.querySelector('.coverage');
+  const peopleCard = document.querySelector('[data-comic-surface="people"]');
+  const portraitMain = document.querySelector('.portrait > img:first-child');
+  const participateCard = document.querySelector('[data-comic-surface="participate"]');
+
+  let vh = window.innerHeight || 900;
+  let vw = window.innerWidth || 1280;
+  let maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+  let heroHeight = hero.offsetHeight || 620;
+  let targetY = window.scrollY;
+  let smoothY = targetY;
+  let lastNow = performance.now();
+  const startNow = lastNow;
+  let rafId = 0;
+
+  const trackedEls = [
+    impact, missionIntro, ...pillars, launchCard, poster, ...guestCards,
+    filmsHeading, ...films, coverage, peopleCard, participateCard, footer,
+    ...typeItems.map((t) => t.el),
+  ].filter(Boolean);
+  const metrics = new Map();
+
+  const measure = () => {
+    vh = window.innerHeight || 900;
+    vw = window.innerWidth || 1280;
+    maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+    heroHeight = hero.offsetHeight || 620;
+    const scrollY = window.scrollY;
+    for (const el of trackedEls) {
+      const prevTransform = el.style.transform;
+      el.style.transform = '';
+      const rect = el.getBoundingClientRect();
+      metrics.set(el, { top: rect.top + scrollY, height: rect.height });
+      el.style.transform = prevTransform;
+    }
+  };
+
+  /* Progress of an element relative to current smoothed scroll position using cached metrics (zero reflow per frame). */
+  const elementEnter = (el, lead = 0.92, finish = 0.48) => {
+    const m = el ? metrics.get(el) : null;
+    if (!m) return 1;
+    const viewTop = m.top - smoothY;
+    return easeOut(clamp((vh * lead - viewTop) / (vh * (lead - finish))));
+  };
+
+  const elementExit = (el) => {
+    const m = el ? metrics.get(el) : null;
+    if (!m) return 0;
+    const viewBottom = m.top + m.height - smoothY;
+    return easeInOut(clamp((vh * 0.32 - viewBottom) / (vh * 0.45)));
+  };
+
+  const setBox = (el, x, y, s = 1, rx = 0, rz = 0, op = 1) => {
+    if (!el) return;
+    el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(4)}) rotateX(${rx.toFixed(2)}deg) rotate(${rz.toFixed(2)}deg)`;
+    el.style.opacity = op.toFixed(3);
+  };
+
+  const render = (now) => {
+    if (motionPreference.matches) {
+      rafId = 0;
+      return;
+    }
+    const dt = Math.min(0.05, (now - lastNow) / 1000);
+    lastNow = now;
+    const intro = clamp((now - startNow) / 1100);
+    smoothY += (targetY - smoothY) * damp(dt, 0.14);
+    const mobile = vw < 670;
+    const progress = clamp(smoothY / maxScroll);
+
+    /* Ch I: Hero page-open, camera pull-back & tilt-away */
+    const open = easeOut(span(intro, 0.02, 0.62));
+    hero.style.setProperty('--isc-open', open.toFixed(4));
+    const heroOut = easeInOut(span(smoothY, 0, Math.max(360, heroHeight * 0.95)));
+    const heroZoom = lerp(1.12, 1.0, easeOut(intro)) + heroOut * 0.08;
+    hero.style.setProperty('--isc-hero-zoom', heroZoom.toFixed(4));
+    setBox(hero, 0, -heroOut * (mobile ? 12 : 26), lerp(1, 0.97, heroOut), heroOut * (mobile ? 4 : 9), 0, 1);
+
+    if (heroEvent && !mobile) {
+      const evIn = easeOut(span(intro, 0.35, 0.95));
+      setBox(heroEvent, (1 - evIn) * 42 + heroOut * 28, (1 - evIn) * 16 - heroOut * 14, 1, 0, (1 - evIn) * 2.5, evIn);
+    } else if (heroEvent) {
+      heroEvent.style.transform = '';
+      heroEvent.style.opacity = '';
+    }
+    if (heroHint) {
+      heroHint.style.opacity = String(0.72 * span(intro, 0.7, 1) * (1 - span(smoothY, 8, 90)));
+    }
+
+    if (impact) {
+      const impIn = elementEnter(impact, 0.96, 0.65);
+      setBox(impact, 0, (1 - impIn) * 26, lerp(0.985, 1, impIn), (1 - impIn) * -4, 0, lerp(0.35, 1, impIn));
+    }
+
+    /* Ch II: Mission heading + alternating side-sliding pillars */
+    if (missionIntro) {
+      const mIn = elementEnter(missionIntro, 0.95, 0.55);
+      const mOut = elementExit(missionIntro);
+      setBox(missionIntro, 0, (1 - mIn) * 28 - mOut * 18, lerp(0.98, 1, mIn), (1 - mIn) * -6 + mOut * 5, 0, lerp(0.25, 1, mIn));
+    }
+    pillars.forEach((p, idx) => {
+      const k = elementEnter(p, 0.96 - idx * 0.02, 0.62 - idx * 0.02);
+      const dir = idx % 2 === 0 ? -1 : 1;
+      const sx = mobile ? 0 : (1 - k) * dir * 28;
+      const rz = mobile ? 0 : (1 - k) * dir * 1.8;
+      setBox(p, sx, (1 - k) * 30, lerp(0.96, 1, k), 0, rz, lerp(0.2, 1, k));
+    });
+
+    /* Ch III: Inauguration panel + poster inset + opposite-sliding guest cards */
+    if (launchCard) {
+      const lIn = elementEnter(launchCard, 0.95, 0.52);
+      const lOut = elementExit(launchCard);
+      setBox(launchCard, 0, (1 - lIn) * 36 - lOut * 20, lerp(0.97, 1, lIn), (1 - lIn) * -7 + lOut * 6, 0, lerp(0.25, 1, lIn));
+    }
+    if (poster) {
+      const pIn = elementEnter(poster, 0.95, 0.52);
+      setBox(poster, mobile ? 0 : (1 - pIn) * 34, (1 - pIn) * 18, lerp(0.95, 1, pIn), 0, mobile ? 0 : (1 - pIn) * 2.2, lerp(0.35, 1, pIn));
+    }
+    guestCards.forEach((g, idx) => {
+      const gk = elementEnter(g, 0.96, 0.58);
+      const dir = idx === 0 ? -1 : 1;
+      setBox(g, mobile ? 0 : (1 - gk) * dir * 32, (1 - gk) * 22, lerp(0.97, 1, gk), 0, mobile ? 0 : (1 - gk) * dir * 1.4, lerp(0.25, 1, gk));
+    });
+
+    /* Ch IV: Campaign films & coverage */
+    if (filmsHeading) {
+      const fhIn = elementEnter(filmsHeading, 0.95, 0.62);
+      setBox(filmsHeading, 0, (1 - fhIn) * 24, 1, (1 - fhIn) * -5, 0, lerp(0.25, 1, fhIn));
+    }
+    films.forEach((f, idx) => {
+      const fk = elementEnter(f, 0.95, 0.56);
+      const dir = idx === 0 ? -1 : 1;
+      setBox(f, mobile ? 0 : (1 - fk) * dir * 24, (1 - fk) * 28, lerp(0.97, 1, fk), 0, 0, lerp(0.25, 1, fk));
+    });
+    if (coverage) {
+      const ck = elementEnter(coverage, 0.97, 0.66);
+      setBox(coverage, 0, (1 - ck) * 20, 1, 0, 0, lerp(0.25, 1, ck));
+    }
+
+    /* Ch V: Leadership panel + portrait parallax */
+    if (peopleCard) {
+      const pk = elementEnter(peopleCard, 0.96, 0.62);
+      const pOut = elementExit(peopleCard);
+      setBox(peopleCard, 0, (1 - pk) * 32 - pOut * 18, lerp(0.97, 1, pk), (1 - pk) * -7 + pOut * 6, 0, lerp(0.25, 1, pk));
+      const pm = metrics.get(peopleCard);
+      if (portraitMain && pm) {
+        const travel = clamp((vh - (pm.top - smoothY)) / (vh + pm.height));
+        portraitMain.style.transform = `translate3d(0,${((0.5 - travel) * 28).toFixed(1)}px,0) scale(${lerp(1.04, 1, pk).toFixed(4)})`;
+      }
+    }
+
+    /* Ch VI: Final push into Get Involved & Footer glide */
+    const endBoost = span(progress, 0.9, 0.985);
+    if (participateCard) {
+      const fin = Math.max(elementEnter(participateCard, 0.96, 0.58), endBoost);
+      setBox(participateCard, 0, (1 - fin) * 40, lerp(0.94, 1, fin), (1 - fin) * -8, 0, lerp(0.3, 1, fin));
+    }
+    if (footer) {
+      const footIn = Math.max(elementEnter(footer, 1.04, 0.9), endBoost);
+      setBox(footer, 0, (1 - footIn) * 22, 1, 0, 0, lerp(0.3, 1, footIn));
+    }
+
+    /* Typewriter captions */
+    typeItems.forEach((item) => {
+      const t = item.isHero ? span(intro, 0.38, 0.96) : Math.max(elementEnter(item.el, 0.94, 0.68), span(progress, 0.93, 0.99));
+      const n = Math.round(item.text.length * clamp(t));
+      if (n !== item.lastN) {
+        item.lastN = n;
+        item.typed.textContent = item.text.slice(0, n);
+      }
+      item.caret.classList.toggle('is-typing', t > 0 && t < 1);
+    });
+
+    const settled = intro >= 1 && Math.abs(targetY - smoothY) < 0.35;
+    if (!settled && !document.hidden) {
+      rafId = requestAnimationFrame(render);
+    } else {
+      smoothY = targetY;
+      rafId = 0;
+    }
+  };
+
+  const wake = () => {
+    if (!rafId && !document.hidden) rafId = requestAnimationFrame(render);
+  };
+
+  window.addEventListener('scroll', () => {
+    targetY = window.scrollY;
+    wake();
+  }, { passive: true });
+  window.addEventListener('resize', () => {
+    measure();
+    targetY = window.scrollY;
+    wake();
+  }, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      lastNow = performance.now();
+      wake();
+    }
+  });
+  window.addEventListener('load', () => {
+    measure();
+    wake();
+  });
+  motionPreference.addEventListener('change', () => {
+    if (motionPreference.matches) {
+      document.documentElement.classList.remove('motion');
+      for (const el of [hero, heroEvent, portraitMain, ...trackedEls]) {
+        if (el) { el.style.transform = ''; el.style.opacity = ''; }
+      }
+      typeItems.forEach((item) => {
+        item.typed.textContent = item.text;
+        item.caret.classList.remove('is-typing');
+      });
+    } else {
+      document.documentElement.classList.add('motion');
+      measure();
+      wake();
+    }
+  });
+
+  measure();
+  rafId = requestAnimationFrame(render);
+}
+
+initScrollComic();

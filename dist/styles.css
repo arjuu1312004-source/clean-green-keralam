@@ -195,8 +195,6 @@ h2 em{color:var(--green)}
 }
 .guest-copy p{color:var(--muted)}
 .guest-copy .guest-role{color:var(--green);font-size:.9rem;font-weight:650}
-.guest-photo-credit{margin-top:.7rem;color:var(--muted);font-size:.82rem}
-.guest-photo-credit a{text-decoration:underline;text-underline-offset:.2em}
 .section-heading{margin-bottom:1.8rem}
 .film-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
 .film-cover{aspect-ratio:16 / 9;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:16px;background:#233a2d;margin-bottom:.85rem}

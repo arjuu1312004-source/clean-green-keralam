@@ -388,3 +388,23 @@ function initPreloader(onReveal) {
 
 const restartHeroIntro = initScrollComic();
 initPreloader(restartHeroIntro);
+
+const brochureCard = document.getElementById('brochure-card');
+const brochureHint = document.getElementById('brochure-hint');
+if (brochureCard) {
+  brochureCard.addEventListener('click', () => {
+    const flipped = brochureCard.classList.toggle('is-flipped');
+    brochureCard.setAttribute('aria-pressed', String(flipped));
+    brochureCard.setAttribute(
+      'aria-label',
+      flipped
+        ? 'Clean Green Keralam campaign brochure. Currently showing back invitation. Click to flip to the front cover.'
+        : 'Clean Green Keralam campaign brochure. Currently showing front cover. Click to flip to the back invitation.'
+    );
+    if (brochureHint) {
+      brochureHint.textContent = flipped
+        ? 'Showing back invitation · Click the brochure to return to the front'
+        : 'Click the brochure to view the back invitation';
+    }
+  });
+}

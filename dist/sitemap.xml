@@ -14,5 +14,13 @@
       <image:loc>https://clean-keralam-green-keralam.vercel.app/assets/inauguration.webp</image:loc>
       <image:title>Clean Green Keralam December 13 inauguration poster</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://clean-keralam-green-keralam.vercel.app/assets/brochure-front.webp</image:loc>
+      <image:title>Clean Green Keralam campaign brochure front cover</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://clean-keralam-green-keralam.vercel.app/assets/brochure-back.webp</image:loc>
+      <image:title>Clean Green Keralam campaign brochure invitation</image:title>
+    </image:image>
   </url>
 </urlset>

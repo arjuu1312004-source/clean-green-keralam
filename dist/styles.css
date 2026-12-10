@@ -61,7 +61,7 @@ nav a:hover,.footer a:hover{color:#357451}
   object-fit:cover;
   object-position:57% 52%;
 }
-.hero-media video{opacity:0;transition:opacity .45s ease}
+.hero-media video{opacity:0;transition:opacity .2s ease}
 .hero-media video.has-frame{opacity:1}
 .hero-media::after{
   content:'';

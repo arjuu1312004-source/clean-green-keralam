@@ -9,17 +9,24 @@
     content="Clean Green Keralam is a three-year people’s campaign by 24 Connect and Million Malayali Club for cleaner public spaces, healthier waterways and a greener Kerala.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://clean-keralam-green-keralam.vercel.app/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clean Green Keralam">
   <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="https://clean-keralam-green-keralam.vercel.app/">
   <meta property="og:title" content="Clean Green Keralam | Kerala is ours to care for">
   <meta property="og:description"
     content="A three-year people’s campaign by 24 Connect and Million Malayali Club for cleaner public spaces, healthier waterways and a greener Kerala.">
-  <meta property="og:image" content="assets/hero-showreel-poster.webp">
+  <meta property="og:image" content="https://clean-keralam-green-keralam.vercel.app/assets/hero-showreel-poster.webp">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="810">
+  <meta property="og:image:alt" content="Clean Green Keralam — A greener Kerala starts with us">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Clean Green Keralam | Kerala is ours to care for">
   <meta name="twitter:description"
     content="A three-year people’s campaign by 24 Connect and Million Malayali Club for cleaner public spaces, healthier waterways and a greener Kerala.">
-  <meta name="twitter:image" content="assets/hero-showreel-poster.webp">
+  <meta name="twitter:image" content="https://clean-keralam-green-keralam.vercel.app/assets/hero-showreel-poster.webp">
+  <meta name="twitter:image:alt" content="Clean Green Keralam — A greener Kerala starts with us">
   <title>Clean Green Keralam | Kerala is ours to care for</title>
   <link rel="icon" href="assets/mark.png" type="image/png">
   <link rel="preload" href="assets/campaign-logo.webp" as="image" fetchpriority="high">
@@ -31,27 +38,102 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Event",
-    "name": "Clean Green Keralam Statewide Inauguration",
-    "startDate": "2026-12-13T08:00:00+05:30",
-    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-    "eventStatus": "https://schema.org/EventScheduled",
-    "location": {
-      "@type": "Place",
-      "name": "Samooham High School, North Paravur",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "North Paravur, Ernakulam",
-        "addressRegion": "Kerala",
-        "addressCountry": "IN"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://clean-keralam-green-keralam.vercel.app/#organization",
+        "name": "Clean Green Keralam",
+        "url": "https://clean-keralam-green-keralam.vercel.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://clean-keralam-green-keralam.vercel.app/assets/campaign-logo.webp",
+          "width": 780,
+          "height": 233
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+91-7593896717",
+          "contactType": "campaign inquiries",
+          "areaServed": "IN-KL",
+          "availableLanguage": ["en", "ml"]
+        },
+        "sameAs": [
+          "https://www.twentyfournews.com/",
+          "https://www.youtube.com/@Twentyfournews",
+          "https://www.instagram.com/24onlive/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://clean-keralam-green-keralam.vercel.app/#website",
+        "url": "https://clean-keralam-green-keralam.vercel.app/",
+        "name": "Clean Green Keralam",
+        "publisher": { "@id": "https://clean-keralam-green-keralam.vercel.app/#organization" },
+        "inLanguage": "en-IN"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://clean-keralam-green-keralam.vercel.app/#webpage",
+        "url": "https://clean-keralam-green-keralam.vercel.app/",
+        "name": "Clean Green Keralam | Kerala is ours to care for",
+        "isPartOf": { "@id": "https://clean-keralam-green-keralam.vercel.app/#website" },
+        "about": { "@id": "https://clean-keralam-green-keralam.vercel.app/#organization" },
+        "description": "Clean Green Keralam is a three-year people’s campaign by 24 Connect and Million Malayali Club for cleaner public spaces, healthier waterways and a greener Kerala.",
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://clean-keralam-green-keralam.vercel.app/assets/hero-showreel-poster.webp"
+        },
+        "inLanguage": "en-IN"
+      },
+      {
+        "@type": "Event",
+        "name": "Clean Green Keralam Statewide Inauguration",
+        "url": "https://clean-keralam-green-keralam.vercel.app/#launch",
+        "startDate": "2026-12-13T08:00:00+05:30",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "location": {
+          "@type": "Place",
+          "name": "Samooham High School, North Paravur",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "North Paravur, Ernakulam",
+            "addressRegion": "Kerala",
+            "addressCountry": "IN"
+          }
+        },
+        "organizer": {
+          "@type": "Organization",
+          "name": "24 Connect and Million Malayali Club"
+        },
+        "performer": [
+          { "@type": "Person", "name": "V. D. Satheesan" },
+          { "@type": "Person", "name": "Mammootty" },
+          { "@type": "Person", "name": "P. Rajeev" }
+        ],
+        "image": [
+          "https://clean-keralam-green-keralam.vercel.app/assets/inauguration.webp",
+          "https://clean-keralam-green-keralam.vercel.app/assets/hero-showreel-poster.webp"
+        ],
+        "description": "Statewide inauguration of the three-year Clean Green Keralam people's campaign."
+      },
+      {
+        "@type": "VideoObject",
+        "name": "Clean Green Keralam Campaign Showreel",
+        "description": "R. Sreekandan Nair introduces the Clean Green Keralam campaign across Kerala.",
+        "thumbnailUrl": "https://clean-keralam-green-keralam.vercel.app/assets/showreel-poster.webp",
+        "contentUrl": "https://clean-keralam-green-keralam.vercel.app/assets/campaign-showreel.mp4",
+        "uploadDate": "2026-12-10T00:00:00+05:30"
+      },
+      {
+        "@type": "VideoObject",
+        "name": "Clean and Green Kerala Campaign Film",
+        "description": "Campaign film featuring Kerala's beaches, waterways and public spaces.",
+        "thumbnailUrl": "https://clean-keralam-green-keralam.vercel.app/assets/reel-poster.webp",
+        "contentUrl": "https://clean-keralam-green-keralam.vercel.app/assets/clean-green-reel.mp4",
+        "uploadDate": "2026-12-10T00:00:00+05:30"
       }
-    },
-    "organizer": {
-      "@type": "Organization",
-      "name": "24 Connect and Million Malayali Club"
-    },
-    "image": "assets/hero-showreel-poster.webp",
-    "description": "Statewide inauguration of the three-year Clean Green Keralam people's campaign."
+    ]
   }
   </script>
   <script src="site.js" defer></script>
@@ -98,7 +180,8 @@
         <div class="hero-content">
           <p class="eyebrow hero-eyebrow"><span></span> A people’s campaign · Kerala</p>
           <h1 id="hero-title" class="hero-logo">
-            <span class="hero-logo-shell"><img src="assets/campaign-logo.webp" alt="Clean Green Keralam" width="780"
+            <span class="sr-only">Clean Green Keralam — A greener Kerala starts with us</span>
+            <span class="hero-logo-shell"><img src="assets/campaign-logo.webp" alt="" width="780"
                 height="233"></span>
           </h1>
           <p class="hero-message">A greener Kerala<br><em>starts with us.</em></p>
@@ -312,7 +395,7 @@
       <form method="dialog"><button type="submit" aria-label="Close video">×</button></form>
     </div>
     <video controls playsinline preload="none"></video>
-    <p class="film-error" hidden>Playback is unavailable in this browser. <a href="">Open the MP4 directly</a>.</p>
+    <p class="film-error" hidden>Playback is unavailable in this browser. <a href="#films">Open the MP4 directly</a>.</p>
   </dialog>
   <a class="whatsapp-float"
     href="https://wa.me/917593896717?text=Hello%20Clean%20Green%20Keralam%20team%2C%20I%20would%20like%20to%20get%20involved."
